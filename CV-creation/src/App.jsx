@@ -48,6 +48,34 @@ const handleEditSubmit = (updatedData) => {
   setEditIndex(null);
 };
 
+const addEducation = () => {
+  const newItem = {
+    id: crypto.randomUUID(),
+    school: "",
+    study: "",
+    date: ""
+  };
+  setCvData(prev => ({
+    ...prev,
+    education: [...prev.education, newItem]
+  }));
+  startEdit("education", prev.education.length); 
+};
+
+const addExperience = () => {
+  const newItem = {
+    id: crypto.randomUUID(),
+    company: "",
+    position: "",
+    responsibilities: "",
+    workDate: ""
+  };
+  setCvData(prev => ({
+    ...prev,
+    experience: [...prev.experience, newItem]
+  }));
+  startEdit("experience", prev.experience.length);
+};
 
 
 
@@ -71,8 +99,10 @@ const handleEditSubmit = (updatedData) => {
   <CVView
     data={cvData}
     onEditPersonal={() => startEdit("personal")}
-    onEditEducation={() => startEdit("education")}
-    onEditExperience={() => startEdit("experience")}
+    onEditEducation={(index) => startEdit("education", index)}
+    onEditExperience={(index) => startEdit("experience", index)}
+    onAddEducation={addEducation}
+    onAddExperience={addExperience}
   />
 )}
 
@@ -81,8 +111,8 @@ const handleEditSubmit = (updatedData) => {
     section={editSection}
     initialData={
       editSection === "personal" ? cvData.personal :
-      editSection === "education" ? cvData.education[0] :
-      cvData.experience[0]
+      editSection === "education" ? cvData.education[editIndex] :
+      cvData.experience[editIndex]
     }
     onSubmit={handleEditSubmit}
     onCancel={() => setMode('VIEW')}
